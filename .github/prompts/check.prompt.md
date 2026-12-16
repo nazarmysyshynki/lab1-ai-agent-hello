@@ -21,8 +21,8 @@ agent: build-engineer
 
 ## Дії
 
-1. Перевір manifest `.github/agents/build-engineer.agent.md`: файл існує та містить розділи `Роль`, `Заборонені дії`, `Критерії успішного завершення`.
-2. Для кожного skill перевір існування файлу та розділів `Призначення`, `Вхід`, `Вихід`, `Перевірки`:
+1. Перевір manifest `.github/agents/build-engineer.agent.md`: файл існує та містить заголовки `Роль`, `Заборонені дії`, `Критерії успішного завершення`. Для кожного заголовка допускай один або два символи `#`.
+2. Для кожного skill перевір існування файлу та заголовків `Призначення`, `Вхід`, `Вихід (файли)`, `Перевірки`; для кожного допускай один або два символи `#`:
    - `.github/skills/project-scaffold/SKILL.md`
    - `.github/skills/build-and-test/SKILL.md`
    - `.github/skills/github-actions/SKILL.md`
@@ -68,15 +68,15 @@ agent: build-engineer
 
 ```sh
 test -f .github/agents/build-engineer.agent.md
-grep -q '^# Роль$' .github/agents/build-engineer.agent.md
-grep -q '^# Заборонені дії$' .github/agents/build-engineer.agent.md
-grep -q '^# Критерії успішного завершення$' .github/agents/build-engineer.agent.md
+grep -Eq '^#{1,2} Роль$' .github/agents/build-engineer.agent.md
+grep -Eq '^#{1,2} Заборонені дії$' .github/agents/build-engineer.agent.md
+grep -Eq '^#{1,2} Критерії успішного завершення$' .github/agents/build-engineer.agent.md
 for f in .github/skills/project-scaffold/SKILL.md .github/skills/build-and-test/SKILL.md .github/skills/github-actions/SKILL.md; do
   test -f "$f" &&
-  grep -q '^## Призначення$' "$f" &&
-  grep -q '^## Вхід$' "$f" &&
-  grep -q '^## Вихід (файли)$' "$f" &&
-  grep -q '^## Перевірки' "$f" || exit 1
+  grep -Eq '^#{1,2} Призначення$' "$f" &&
+  grep -Eq '^#{1,2} Вхід$' "$f" &&
+  grep -Eq '^#{1,2} Вихід \(файли\)$' "$f" &&
+  grep -Eq '^#{1,2} Перевірки$' "$f" || exit 1
 done
 ```
 
